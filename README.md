@@ -121,6 +121,11 @@ sudo rm /etc/systemd/system/blocksleep-watch.service /var/usrlocal/bin/blockslee
 
 - If you edit `contents/ui/main.qml`, Qt may serve stale compiled QML:
   `rm -rf ~/.cache/plasmashell/qmlcache && systemctl --user restart plasma-plasmashell.service`
+- **Not on Fedora?** The notifier installs to `/var/usrlocal/bin` (Fedora's
+  admin-script directory, and writable on immutable Fedoras like Bazzite). On
+  Arch, Debian and friends use `/usr/local/bin` instead: adjust the two
+  `install` commands and the `ExecStart`/`Documentation` paths in
+  `blocksleep-watch.service` accordingly.
 
 ## License & credits
 
