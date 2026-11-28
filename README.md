@@ -15,7 +15,7 @@ itself refuses to suspend.
   *and* automatic), while screen lock, screensaver and DPMS keep working.
 - **Clear state** – crescent moon: gray = sleep allowed, **red = sleep blocked**.
 - **No root, no daemons** – the lock is a transient systemd *user* unit
-  (`org.bazzy.blocksleep.service`), created on demand and collected on stop
+  (`io.github.gmodulus.blocksleep.service`), created on demand and collected on stop
   or logout. Nothing runs when the toggle is off.
 - **Optional notifier** – a small watcher (needs root, see below) shows a
   desktop notification when a suspend request is refused, because Plasma
@@ -25,9 +25,9 @@ itself refuses to suspend.
 
 | Piece | Mechanism |
 |---|---|
-| Lock (on) | `systemd-run --user --unit=org.bazzy.blocksleep --collect -- sh contents/scripts/blocksleep.sh` → runs `systemd-inhibit --what=sleep --mode=block` |
-| Lock (off) | `systemctl --user stop org.bazzy.blocksleep.service` |
-| State | `systemctl --user is-active org.bazzy.blocksleep` |
+| Lock (on) | `systemd-run --user --unit=io.github.gmodulus.blocksleep --collect -- sh contents/scripts/blocksleep.sh` → runs `systemd-inhibit --what=sleep --mode=block` |
+| Lock (off) | `systemctl --user stop io.github.gmodulus.blocksleep.service` |
+| State | `systemctl --user is-active io.github.gmodulus.blocksleep` |
 | Refusal notifier | `contents/scripts/blocksleep-watch.sh` eavesdrops on `systemd-logind` D-Bus traffic |
 
 The plasmoid is pure QML and uses `org.kde.plasma.plasma5support`'s
@@ -42,7 +42,7 @@ Requires Plasma 6 (tested on 6.8) and systemd.
 kpackagetool6 --type Plasma/Applet --install .
 ```
 
-Or copy the repo contents to `~/.local/share/plasma/plasmoids/org.bazzy.blocksleep/`.
+Or copy the repo contents to `~/.local/share/plasma/plasmoids/io.github.gmodulus.blocksleep/`.
 
 Then add it to a panel via **Add Widgets → "Block Sleep"**. To dock it
 inside the system tray, enter panel edit mode and drag it onto the tray's
@@ -80,7 +80,7 @@ only while the block is actually held.
 ## Uninstall
 
 ```bash
-kpackagetool6 --type Plasma/Applet --remove org.bazzy.blocksleep
+kpackagetool6 --type Plasma/Applet --remove io.github.gmodulus.blocksleep
 ```
 
 ## Development notes

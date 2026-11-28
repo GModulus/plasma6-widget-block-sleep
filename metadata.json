@@ -11,7 +11,7 @@
         "Description": "Blocks suspend and hibernation without affecting screen locking or display blanking",
         "Enabled": true,
         "Icon": "weather-clear-night",
-        "Id": "org.bazzy.blocksleep",
+        "Id": "io.github.gmodulus.blocksleep",
         "Name": "Block Sleep",
         "Version": "1.0"
     },

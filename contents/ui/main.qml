@@ -13,7 +13,7 @@ PlasmoidItem {
 
     property bool sleepBlocked: false
     property bool busy: false
-    readonly property string unit: "org.bazzy.blocksleep"
+    readonly property string unit: "io.github.gmodulus.blocksleep"
     readonly property string checkCmd: "systemctl --user is-active " + root.unit
 
     readonly property url moonIcon: Qt.resolvedUrl("../icons/moon.svg")
