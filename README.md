@@ -21,61 +21,85 @@ itself refuses to suspend.
   desktop notification when a suspend request is refused, because Plasma
   itself fails silently.
 
-## How it works
+## Installation
 
-| Piece | Mechanism |
-|---|---|
-| Lock (on) | `systemd-run --user --unit=io.github.gmodulus.blocksleep --collect -- sh contents/scripts/blocksleep.sh` → runs `systemd-inhibit --what=sleep --mode=block` |
-| Lock (off) | `systemctl --user stop io.github.gmodulus.blocksleep.service` |
-| State | `systemctl --user is-active io.github.gmodulus.blocksleep` |
-| Refusal notifier | `contents/scripts/blocksleep-watch.sh` eavesdrops on `systemd-logind` D-Bus traffic |
+**Requirements:** KDE Plasma 6 (tested on 6.8) and systemd. No build step —
+the widget is pure QML.
 
-The plasmoid is pure QML and uses `org.kde.plasma.plasma5support`'s
-`"executable"` data engine — the maintained, official way for Plasma 6
-declarative applets to run commands.
+**1. Download this repository**
 
-## Install
+```bash
+git clone https://github.com/GModulus/plasma6-widget-block-sleep
+cd plasma6-widget-block-sleep
+```
 
-Requires Plasma 6 (tested on 6.8) and systemd.
+(Or use **Code → Download ZIP** on GitHub and extract it.)
+
+**2. Install the widget package**
 
 ```bash
 kpackagetool6 --type Plasma/Applet --install .
 ```
 
-Or copy the repo contents to `~/.local/share/plasma/plasmoids/io.github.gmodulus.blocksleep/`.
+You should see `Successfully installed ...`. No root needed.
 
-Then add it to a panel via **Add Widgets → "Block Sleep"**. To dock it
-inside the system tray, enter panel edit mode and drag it onto the tray's
-icon grid.
+**3. Add the widget to your panel**
 
-> Note: on the panel a click toggles directly; inside the tray grid a click
-> opens a popup with a **Block sleep** switch (that's how Plasma tray
-> popups work for applets).
+1. Right-click an empty spot on your panel → **Enter Edit Mode**
+2. Click **Add Widgets** and type "Block Sleep" in the search box
+3. Drag *Block Sleep* onto the panel — or, to hide it inside the system
+   tray, drag it onto the tray itself until a dashed drop zone appears
+4. Click **Done** to leave edit mode
+
+**4. Try it out**
+
+- Click the moon icon: it turns **red** and sleep is now blocked
+- Click again: it turns **gray** and sleep is allowed again
+
+> **Tip:** if "Block Sleep" doesn't appear in the widget search, restart
+> the shell once: `systemctl --user restart plasma-plasmashell.service`
+
+> **Note:** sitting directly on a panel, one click toggles. Inside the
+> system tray grid, a click opens a small popup with a **Block sleep**
+> switch — that's how Plasma handles applet popups in the tray.
 
 ## Usage
 
-- Click the moon to toggle. Gray = sleep allowed, red = sleep blocked.
-- While blocked, Start menu → *Sleep* is refused with an
+- **Toggle:** click the moon. Gray = sleep allowed, red = sleep blocked.
+- **While blocked:** Start menu → *Sleep* is refused with an
   "operation inhibited" error — that's by design.
-- Verify from a terminal: `systemd-inhibit --list` should show a
-  `Block Sleep … sleep … block` line.
+- **Check from a terminal (optional):**
 
-## Optional: notification on refused suspend
+  ```bash
+  systemd-inhibit --list
+  ```
 
-By default you won't see anything when a suspend attempt is refused —
+  A `Block Sleep … sleep … block` line means the lock is held.
+
+## Optional: notification when a suspend is refused
+
+Normally you won't see anything when a suspend attempt is refused —
 logind emits no signal and logs nothing, and unprivileged D-Bus eavesdropping
-is denied, so detecting refusals requires a root-side watcher.
+is denied, so detecting refusals requires a small root-side watcher.
+
+**1. Install the watcher script and its service** (from the repo directory):
 
 ```bash
 sudo install -m755 contents/scripts/blocksleep-watch.sh /var/usrlocal/bin/blocksleep-watch.sh
 sudo install -m644 contents/scripts/blocksleep-watch.service /etc/systemd/system/blocksleep-watch.service
+```
+
+**2. Start it — and make it start on every future boot:**
+
+```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now blocksleep-watch
 ```
 
-That installs it as a regular (root) systemd service that starts automatically on
-boot. It notifies with a 30 s cooldown and only while the block is actually held.
-To turn it off again:
+From now on you'll get a "Sleep is blocked" desktop notification whenever a
+suspend request is refused (30 s cooldown, only while the block is held).
+
+To remove the notifier again:
 
 ```bash
 sudo systemctl disable --now blocksleep-watch
@@ -84,9 +108,14 @@ sudo rm /etc/systemd/system/blocksleep-watch.service /var/usrlocal/bin/blockslee
 
 ## Uninstall
 
-```bash
-kpackagetool6 --type Plasma/Applet --remove io.github.gmodulus.blocksleep
-```
+1. Right-click the moon widget → **Remove this Widget**
+2. Remove the package:
+
+   ```bash
+   kpackagetool6 --type Plasma/Applet --remove io.github.gmodulus.blocksleep
+   ```
+
+3. If you installed the optional notifier, remove it too (see above).
 
 ## Development notes
 
