@@ -5,10 +5,11 @@
 # is currently held, the call is being refused, so surface a notification on
 # the logged-in user's session bus (Plasma itself stays silent).
 #
-# Start (transient, vanishes on reboot):
-#   sudo systemd-run --system --unit=blocksleep-watch --collect \
-#       --description="Block Sleep suspend notifier" /var/usrlocal/bin/blocksleep-watch.sh
-# Stop: sudo systemctl stop blocksleep-watch
+# Install as a persistent service (starts on boot; see blocksleep-watch.service):
+#   sudo install -m755 blocksleep-watch.sh /var/usrlocal/bin/blocksleep-watch.sh
+#   sudo install -m644 blocksleep-watch.service /etc/systemd/system/blocksleep-watch.service
+#   sudo systemctl enable --now blocksleep-watch
+# Stop/disable: sudo systemctl disable --now blocksleep-watch
 set -u
 
 COOLDOWN=30                       # seconds between notifications

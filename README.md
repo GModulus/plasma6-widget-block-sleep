@@ -68,14 +68,19 @@ is denied, so detecting refusals requires a root-side watcher.
 
 ```bash
 sudo install -m755 contents/scripts/blocksleep-watch.sh /var/usrlocal/bin/blocksleep-watch.sh
-sudo systemd-run --system --unit=blocksleep-watch --collect \
-    --description="Block Sleep suspend notifier" /var/usrlocal/bin/blocksleep-watch.sh
+sudo install -m644 contents/scripts/blocksleep-watch.service /etc/systemd/system/blocksleep-watch.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now blocksleep-watch
 ```
 
-The service is *transient*: it stops existing on reboot; re-run the second
-command to re-enable. Stop it anytime with
-`sudo systemctl stop blocksleep-watch`. It notifies with a 30 s cooldown and
-only while the block is actually held.
+That installs it as a regular (root) systemd service that starts automatically on
+boot. It notifies with a 30 s cooldown and only while the block is actually held.
+To turn it off again:
+
+```bash
+sudo systemctl disable --now blocksleep-watch
+sudo rm /etc/systemd/system/blocksleep-watch.service /var/usrlocal/bin/blocksleep-watch.sh
+```
 
 ## Uninstall
 

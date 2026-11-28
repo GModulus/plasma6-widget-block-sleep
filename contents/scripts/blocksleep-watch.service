@@ -1,0 +1,16 @@
+[Unit]
+Description=Block Sleep suspend notifier (watches logind for refused suspend requests)
+Documentation=file:/var/usrlocal/bin/blocksleep-watch.sh
+Wants=dbus.service
+After=dbus.service
+
+[Service]
+Type=simple
+ExecStart=/var/usrlocal/bin/blocksleep-watch.sh
+Restart=always
+RestartSec=3
+# Read-only by design: it only reads logind traffic and sends notifications.
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
