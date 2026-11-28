@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "44282179+GModulus@users.noreply.github.com",
+                "Name": "GModulus"
+            }
+        ],
+        "Category": "System",
+        "Description": "Blocks suspend and hibernation without affecting screen locking or display blanking",
+        "Enabled": true,
+        "Icon": "weather-clear-night",
+        "Id": "org.bazzy.blocksleep",
+        "Name": "Block Sleep",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Shell": true
+}

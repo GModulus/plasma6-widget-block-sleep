@@ -1,0 +1,8 @@
+# package archives
+*.zip
+# KDE Store leftovers
+.plasmoidignore
+# editor/OS noise
+*~
+*.kate-swp
+.DS_Store
