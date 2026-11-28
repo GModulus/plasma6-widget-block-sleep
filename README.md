@@ -14,7 +14,7 @@ itself refuses to suspend.
   `block` mode; suspend, hibernate and hybrid-sleep are refused (manual
   *and* automatic), while screen lock, screensaver and DPMS keep working.
 - **Clear state** – crescent moon: gray = sleep allowed, **red = sleep blocked**.
-- **No root, no daemons** – the lock is a transient systemd *user* unit
+- **No daemons** – the lock is a transient systemd *user* unit
   (`io.github.gmodulus.blocksleep.service`), created on demand and collected on stop
   or logout. Nothing runs when the toggle is off.
 - **Optional notifier** – a small watcher (needs root, see below) shows a
@@ -90,10 +90,8 @@ kpackagetool6 --type Plasma/Applet --remove io.github.gmodulus.blocksleep
 
 ## Development notes
 
-- After editing `contents/ui/main.qml`, Qt may serve stale compiled QML:
+- If you edit `contents/ui/main.qml`, Qt may serve stale compiled QML:
   `rm -rf ~/.cache/plasmashell/qmlcache && systemctl --user restart plasma-plasmashell.service`
-- Plasma 6 API gotchas learned the hard way: `PlasmoidItem` has no `icon`
-  property (use `Plasmoid.icon:`), and Kirigami has no `Label` type (use `Text`).
 
 ## License & credits
 
