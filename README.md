@@ -8,6 +8,10 @@ so you can't have one without the other. This widget gives you the sleep
 half alone: your screen can still blank and lock normally while the machine
 itself refuses to suspend.
 
+| Sleep allowed (gray moon) | Sleep blocked (red moon) |
+| :---: | :---: |
+| ![Tray icon, gray moon](screenshots/tray-allowed.png) | ![Tray icon, red moon](screenshots/tray-blocked.png) |
+
 ## Features
 
 - **One click, one job** – holds a systemd-logind *sleep* inhibitor in
@@ -97,7 +101,9 @@ sudo systemctl enable --now blocksleep-watch
 ```
 
 From now on you'll get a "Sleep is blocked" desktop notification whenever a
-suspend request is refused (30 s cooldown, only while the block is held).
+suspend request is refused (30 s cooldown, only while the block is held):
+
+![A refused suspend shows this notification](screenshots/notification.png)
 
 To remove the notifier again:
 
