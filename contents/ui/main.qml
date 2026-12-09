@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as Plasma5Support
 
 // One-click sleep blocker for the system tray.
@@ -20,6 +21,10 @@ PlasmoidItem {
     readonly property url moonBlockedIcon: Qt.resolvedUrl("../icons/moon-blocked.svg")
 
     Plasmoid.icon: root.sleepBlocked ? root.moonBlockedIcon : root.moonIcon
+    // "Show when relevant" in the tray: only relevant while actually blocking.
+    Plasmoid.status: root.sleepBlocked
+        ? PlasmaCore.Types.ActiveStatus
+        : PlasmaCore.Types.PassiveStatus
     toolTipMainText: root.busy
         ? "Working…"
         : (root.sleepBlocked ? "Sleep is blocked" : "Sleep is allowed")

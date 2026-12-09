@@ -53,6 +53,10 @@ You should see `Successfully installed ...`. No root needed.
 2. Find **Block Sleep** in the list and set it to **Always**
    (or **When relevant** / **Never** — that's your choice)
 
+With **When relevant** the moon only appears in the tray while sleep is
+actually blocked; when it's off it stays tucked away in the tray's overflow
+popup.
+
 The moon icon now lives inside the system tray and a single click toggles
 the block. No panel fiddling needed.
 
