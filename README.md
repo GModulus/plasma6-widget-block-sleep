@@ -47,25 +47,22 @@ kpackagetool6 --type Plasma/Applet --install .
 
 You should see `Successfully installed ...`. No root needed.
 
-**3. Add the widget to your panel**
+**3. Make it appear in the system tray**
 
-1. Right-click an empty spot on your panel → **Enter Edit Mode**
-2. Click **Add Widgets** and type "Block Sleep" in the search box
-3. Drag *Block Sleep* onto the panel — or, to hide it inside the system
-   tray, drag it onto the tray itself until a dashed drop zone appears
-4. Click **Done** to leave edit mode
+1. Open **System Tray Settings → Entries** (gear icon in the tray's popup)
+2. Find **Block Sleep** in the list and set it to **Always**
+   (or **When relevant** / **Never** — that's your choice)
 
-**4. Try it out**
+The moon icon now lives inside the system tray and a single click toggles
+the block. No panel fiddling needed.
 
-- Click the moon icon: it turns **red** and sleep is now blocked
-- Click again: it turns **gray** and sleep is allowed again
+> Prefer a widget directly on the panel instead? Right-click the panel →
+> **Enter Edit Mode** → **Add Widgets** → search "Block Sleep" → drag it
+> onto the panel. On the panel a click toggles directly; inside the tray's
+> applet grid a click opens a popup with a **Block sleep** switch.
 
-> **Tip:** if "Block Sleep" doesn't appear in the widget search, restart
-> the shell once: `systemctl --user restart plasma-plasmashell.service`
-
-> **Note:** sitting directly on a panel, one click toggles. Inside the
-> system tray grid, a click opens a small popup with a **Block sleep**
-> switch — that's how Plasma handles applet popups in the tray.
+> **Tip:** if "Block Sleep" doesn't appear yet, restart the shell once:
+> `systemctl --user restart plasma-plasmashell.service`
 
 ## Usage
 
